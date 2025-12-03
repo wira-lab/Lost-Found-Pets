@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lost&Found Pets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="app-header-left">
+        <span class="logo-paw">🐾</span>
+        <div class="logo-text">
+          <h1>Lost&Found Pets</h1>
+          <p class="subtitle">Bantu temukan hewan hilang di sekitarmu</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTEN -->
+    <main class="app-main">
+      <!-- BERANDA -->
+      <section class="page active" id="home">
+        <h2>Beranda</h2>
+
+        <!-- SMART RADIUS NOTIFICATION BANNER -->
+        <div class="radius-banner">
+          <div class="radius-banner-text">
+            <strong>Aktifkan notifikasi lokasi</strong>
+            <p>
+              Dapatkan pemberitahuan jika ada laporan hewan hilang/ditemukan
+              dalam radius 3 km dari lokasimu.
+            </p>
+          </div>
+          <button class="radius-btn" id="radiusToggleBtn">
+            Aktifkan
+          </button>
+        </div>
+
+        <p class="intro-text">
+          Selamat datang di <strong>Lost&Found Pets</strong>!  
+          Laporkan hewan peliharaan yang hilang atau hewan yang kamu temukan,
+          lalu bantu hubungkan dengan pemiliknya lewat komunitas sekitar.
+        </p>
+
+        <div class="quick-actions">
+          <button class="primary-btn" data-target="lapor-hilang">
+            + Lapor Hewan Hilang
+          </button>
+          <button class="secondary-btn" data-target="lapor-ditemukan">
+            + Lapor Hewan Ditemukan
+          </button>
+        </div>
+
+        <h3>Laporan Terbaru di Sekitarmu</h3>
+        <div class="card-list">
+          <article class="card clickable-card" data-target="laporan-saya">
+            <div class="card-header">
+              <div>
+                <h4>Kucing Putih Ekor Bengkok</h4>
+                <span class="owner-badge">Verified Owner</span>
+              </div>
+              <span class="badge badge-lost">Hilang</span>
+            </div>
+            <p class="card-meta">
+              Terakhir terlihat di: Jl. Kenanga, Medan • 2 jam lalu
+            </p>
+            <p class="card-body">
+              Kucing betina, memakai kalung merah, sangat jinak.  
+              <strong>Reward: Rp200.000</strong>
+            </p>
+            <!-- "AI Match" UI (mockup) -->
+            <div class="ai-match-hint">
+              🔍 Sistem menemukan 2 laporan hewan yang mirip di radius 1 km.
+              <span class="ai-match-link">Lihat kemungkinan kecocokan</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h4>Anjing Coklat dengan Kalung Biru</h4>
+              <span class="badge badge-found">Ditemukan</span>
+            </div>
+            <p class="card-meta">Ditemukan di: Lapangan Merdeka • 30 menit lalu</p>
+            <p class="card-body">
+              Anjing jantan, ramah, sekarang dititip di rumah pelapor.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CARI HEWAN -->
+      <section class="page" id="cari">
+        <h2>Cari Hewan</h2>
+        <p>Filter berdasarkan jenis hewan, status, dan radius lokasi.</p>
+
+        <form class="form">
+          <label>
+            Jenis Hewan
+            <select>
+              <option value="">Semua</option>
+              <option value="kucing">Kucing</option>
+              <option value="anjing">Anjing</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </label>
+
+          <label>
+            Status
+            <select>
+              <option value="">Semua</option>
+              <option value="hilang">Hilang</option>
+              <option value="ditemukan">Ditemukan</option>
+            </select>
+          </label>
+
+          <label>
+            Radius Lokasi
+            <select>
+              <option>1 km</option>
+              <option>3 km</option>
+              <option>5 km</option>
+              <option>10 km</option>
+            </select>
+          </label>
+
+          <label>
+            Ada Reward?
+            <select>
+              <option value="">Semua</option>
+              <option value="ada">Hanya yang ada reward</option>
+              <option value="tidak">Tanpa reward</option>
+            </select>
+          </label>
+
+          <button type="button" class="primary-btn">
+            Terapkan Filter
+          </button>
+        </form>
+
+        <div class="map-placeholder">
+          Peta akan muncul di sini (embed Google Maps atau peta lainnya).  
+          Zona merah menandakan area dengan laporan kehilangan terbanyak.
+        </div>
+      </section>
+
+      <!-- LAPOR HEWAN HILANG -->
+      <section class="page" id="lapor-hilang">
+        <h2>Lapor Hewan Hilang</h2>
+        <p>Isi data di bawah ini untuk membantu komunitas menemukan hewanmu.</p>
+
+        <form class="form">
+          <label>
+            Foto Hewan (bisa lebih dari satu)
+            <input type="file" multiple />
+          </label>
+
+          <label>
+            Nama Hewan
+            <input type="text" placeholder="Contoh: Miko" />
+          </label>
+
+          <label>
+            Jenis & Ras
+            <input type="text" placeholder="Contoh: Kucing Persia" />
+          </label>
+
+          <label>
+            Warna & Ciri Khas
+            <textarea placeholder="Contoh: Bulunya putih, ekor bengkok, pakai kalung merah."></textarea>
+          </label>
+
+          <label>
+            Tanggal Hilang
+            <input type="date" />
+          </label>
+
+          <label>
+            Lokasi Terakhir Terlihat
+            <input type="text" placeholder="Contoh: Jl. Melati No. 10, Medan" />
+          </label>
+
+          <label>
+            Nomor WhatsApp
+            <input type="tel" placeholder="Contoh: 08xxxxxxxxxx" />
+          </label>
+
+          <label>
+            Reward (opsional)
+            <input type="number" placeholder="Contoh: 200000" />
+          </label>
+
+          <button type="submit" class="primary-btn">
+            Kirim Laporan
+          </button>
+        </form>
+      </section>
+
+      <!-- LAPOR HEWAN DITEMUKAN -->
+      <section class="page" id="lapor-ditemukan">
+        <h2>Lapor Hewan Ditemukan</h2>
+        <p>Bantu pemiliknya dengan melaporkan hewan yang kamu temukan.</p>
+
+        <form class="form">
+          <label>
+            Foto Hewan
+            <input type="file" />
+          </label>
+
+          <label>
+            Jenis Hewan
+            <input type="text" placeholder="Contoh: Anjing, Kucing" />
+          </label>
+
+          <label>
+            Warna & Ciri Khas
+            <textarea placeholder="Contoh: Coklat, ada kalung biru."></textarea>
+          </label>
+
+          <label>
+            Lokasi Ditemukan
+            <input type="text" placeholder="Contoh: Dekat Lapangan Merdeka" />
+          </label>
+
+          <label>
+            Kondisi Hewan
+            <textarea placeholder="Contoh: Sehat, agak takut tapi jinak."></textarea>
+          </label>
+
+          <label>
+            Nomor Kontak
+            <input type="tel" placeholder="Contoh: 08xxxxxxxxxx" />
+          </label>
+
+          <button type="submit" class="primary-btn">
+            Kirim Laporan
+          </button>
+        </form>
+      </section>
+
+      <!-- LAPORANKU -->
+      <section class="page" id="laporan-saya">
+        <h2>Laporanku</h2>
+        <p>Ini adalah contoh tampilan daftar laporan yang pernah kamu buat.</p>
+
+        <div class="card-list">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h4>Kucing Putih Ekor Bengkok</h4>
+                <span class="owner-badge">Verified Owner</span>
+              </div>
+              <span class="badge badge-lost">Aktif</span>
+            </div>
+            <p class="card-meta">Laporan dibuat: 2 Des 2025</p>
+            <p class="card-body">
+              Terakhir terlihat di Jl. Kenanga.  
+              Status: <strong>Belum ditemukan</strong>
+            </p>
+            <button class="secondary-btn small-btn" data-target="poster">
+              Buat Poster Hewan Hilang
+            </button>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h4>Anjing Hitam Kalung Merah</h4>
+              <span class="badge badge-found">Selesai</span>
+            </div>
+            <p class="card-meta">Laporan dibuat: 20 Nov 2025</p>
+            <p class="card-body">
+              Status: <strong>Sudah bertemu pemilik</strong>.  
+              Terima kasih sudah membantu!
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- POSTER HEWAN HILANG (PREMIUM FEATURE UI) -->
+      <section class="page" id="poster">
+        <h2>Poster Hewan Hilang</h2>
+        <p>
+          Fitur ini membantu pemilik membuat poster siap cetak yang berisi
+          foto hewan, informasi penting, dan kode QR menuju halaman laporan.
+        </p>
+
+        <div class="poster-preview">
+          <div class="poster-header">
+            <h3>HEWAN HILANG</h3>
+          </div>
+          <div class="poster-body">
+            <div class="poster-photo">
+              Foto hewan<br />[placeholder]
+            </div>
+            <div class="poster-info">
+              <p><strong>Nama:</strong> Miko</p>
+              <p><strong>Jenis:</strong> Kucing Persia</p>
+              <p><strong>Terakhir terlihat:</strong> Jl. Kenanga, Medan</p>
+              <p><strong>Kontak:</strong> 08xxxxxxxxxx</p>
+              <p><strong>Reward:</strong> Rp200.000</p>
+            </div>
+          </div>
+          <div class="poster-footer">
+            <div class="qr-box">
+              QR Code<br />[mockup]
+            </div>
+            <p class="poster-note">
+              Scan QR untuk melihat detail laporan lengkap di aplikasi.
+            </p>
+          </div>
+        </div>
+
+        <button class="primary-btn poster-btn">
+          Download Poster (mockup)
+        </button>
+        <p class="small-hint">
+          Pada versi pengembangan penuh, tombol ini akan menghasilkan file
+          poster siap cetak dalam format PDF/PNG.
+        </p>
+      </section>
+
+      <!-- TIPS & EDUKASI -->
+      <section class="page" id="tips">
+        <h2>Tips & Edukasi</h2>
+        <ul class="tips-list">
+          <li>
+            <strong>Pasang identitas di kalung hewan.</strong><br />
+            Sertakan nama hewan dan nomor telepon pemilik.
+          </li>
+          <li>
+            <strong>Segera lapor dalam 24 jam pertama.</strong><br />
+            Semakin cepat dilaporkan, semakin besar peluang ditemukan.
+          </li>
+          <li>
+            <strong>Gunakan foto terbaru.</strong><br />
+            Jangan pakai foto lama yang berbeda warna/ukuran tubuh.
+          </li>
+          <li>
+            <strong>Jaga keamanan saat janjian.</strong><br />
+            Bertemulah di tempat umum ketika serah terima hewan.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="bottom-link active" data-target="home">
+        <span class="icon">🏠</span>
+        <span class="label">Beranda</span>
+      </button>
+      <button class="bottom-link" data-target="cari">
+        <span class="icon">🔎</span>
+        <span class="label">Cari</span>
+      </button>
+      <button class="bottom-link" data-target="lapor-hilang">
+        <span class="icon">➕</span>
+        <span class="label">Lapor</span>
+      </button>
+      <button class="bottom-link" data-target="laporan-saya">
+        <span class="icon">📁</span>
+        <span class="label">Laporanku</span>
+      </button>
+      <button class="bottom-link" data-target="tips">
+        <span class="icon">💡</span>
+        <span class="label">Tips</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
